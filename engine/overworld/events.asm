@@ -153,6 +153,19 @@ StartMap:
 	cp MAPSETUP_ENTERLEVEL
 	jr nz, .not_starting_level
 
+; initialize board players
+	ld a, 1
+	ld [wNumLevelPlayers], a
+	ld hl, wPlayer1Id
+	ld a, PLAYER_DEFAULT
+	ld [hli], a ; wPlayer1Id
+	ld a, PLAYER_YOUNGSTER_1
+	ld [hli], a ; wPlayer2Id
+	ld a, PLAYER_YOUNGSTER_3
+	ld [hli], a ; wPlayer3Id
+	ld a, PLAYER_BUG_CATCHER_1
+	ld [hl], a ; wPlayer4Id
+
 ; initialize board state
 	xor a
 	ld hl, wCurTurn

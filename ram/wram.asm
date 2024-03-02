@@ -2531,6 +2531,12 @@ wBikeStep:: dw
 wKurtApricornQuantity:: db
 
 wCurLevel:: db
+wNumLevelPlayers:: db
+wPlayer1Id:: db
+wPlayer2Id:: db
+wPlayer3Id:: db
+wPlayer4Id:: db
+
 wDefaultLevelSelectionMenuLandmark:: db
 wLevelSelectionMenuEntryEventQueue:: flag_array NUM_LSM_EVENTS
 
@@ -2570,6 +2576,8 @@ wCurTurn:: dw
 wCurSpace:: db
 wCurLevelCoins:: ds 3
 wCurLevelExp:: ds 3
+
+wCurTurnPlayer:: db
 
 wCurSpaceStruct:: space_struct wCurSpace
 wCurSpaceStructEnd::

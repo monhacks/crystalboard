@@ -17,3 +17,11 @@ DEF PLAYERDATA_FRONTPIC       rw
 DEF PLAYERDATA_BACKPIC        rw
 DEF PLAYERDATA_PIC_PAL        rw
 DEF PLAYERDATA_LENGTH EQU _RS
+; see data/players/objects.asm
+	const_def
+	const PLAYER_DEFAULT       ; 0
+	const PLAYER_YOUNGSTER_1   ; 1
+	const PLAYER_YOUNGSTER_2   ; 2
+	const PLAYER_YOUNGSTER_3   ; 3
+	const PLAYER_BUG_CATCHER_1 ; 4
+DEF NUM_PLAYER_CHARACTERS EQU const_value

@@ -940,18 +940,29 @@ MockPlayerObject::
 ; refresh wPlayerObjectYCoord and wPlayerObjectXCoord (not strictly necessary)
 	farcall RefreshPlayerCoords
 ; copy default sprite object to the last object struct
-	ld hl, .DefaultPlayerObject
+	ld hl, PlayerObjects.Default
 	ld de, wMapObject{d:LAST_OBJECT}
-	ld bc, OBJECT_EVENT_SIZE + 1
+	ld a, -1 ; MAPOBJECT_OBJECT_STRUCT_ID
+	ld [de], a
+	inc de
+	ld bc, OBJECT_EVENT_SIZE
 	call CopyBytes
 
-; adjust palette number
-	ld a, [wPlayerCharacter]
-	ld e, PLAYERDATA_OW_PAL
-	call GetPlayerField
-	add PAL_NPC ; convert from PAL_OW to PAL_NPC
-	swap a
-	or OBJECTTYPE_SCRIPT
+; adjust sprite id and palette number
+	ld hl, PlayerObjects.Default + (PlayerObjects.DefaultFields - PlayerObjects.Default)
+.loop
+	ld a, [wPlayerGender]
+	cp [hl]
+	inc hl
+	jr nz, .next1
+	ld a, [wPlayerState]
+	cp [hl]
+	inc hl
+	jr nz, .next2
+; found a match
+	ld a, [hli] ; sprite
+	ld [wMapObject{d:LAST_OBJECT}Sprite], a
+	ld a, [hl] ; palette | objecttype
 	ld [wMapObject{d:LAST_OBJECT}Palette], a ; also wMapObject{d:LAST_OBJECT}Type
 
 ; adjust sprite id
@@ -984,10 +995,6 @@ MockPlayerObject::
 	ld a, NUM_OBJECTS - 1
 	call UnmaskCopyMapObjectStruct
 	ret
-
-.DefaultPlayerObject:
-	db -1 ; MAPOBJECT_OBJECT_STRUCT_ID
-	object_event  0,  0, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 
 GetSouthConnectedSpriteCoords:
 ; ycoord / 2 <= 2
@@ -1192,3 +1199,5 @@ CheckPlayerMockSpriteOutOfScreen:
 	ret z ; nc
 	scf
 	ret
+
+INCLUDE "data/players/objects.asm"
