@@ -157,7 +157,7 @@ StartMap:
 	ld a, 1
 	ld [wNumLevelPlayers], a
 	ld hl, wPlayer1Id
-	ld a, PLAYER_DEFAULT
+	ld a, [wPlayerGender] ; PLAYER_DEFAULT_MALE or PLAYER_DEFAULT_FEMALE
 	ld [hli], a ; wPlayer1Id
 	ld a, PLAYER_YOUNGSTER_1
 	ld [hli], a ; wPlayer2Id

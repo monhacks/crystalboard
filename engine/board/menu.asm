@@ -129,7 +129,7 @@ BoardMenuScript::
 	set SECONDARYSPRITES_VIEW_MAP_MODE_F, [hl]
 	ld hl, wPlayerFlags
 	set INVISIBLE_F, [hl]
-	farcall MockPlayerObject
+	farcall MockPlayerObject_ViewMapMode
 	ret
 
 .SubmenuCallback:

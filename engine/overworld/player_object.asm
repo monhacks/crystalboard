@@ -873,7 +873,7 @@ RepositionMockedPlayerObject::
 	jr nz, .next_map_1
 	ld a, [wMapNumber]
 	cp c
-	jr z, MockPlayerObject
+	jp z, MockPlayerObject_ViewMapMode ; is current map
 .next_map_1
 	ld a, [wNorthConnectedMapGroup]
 	cp b
@@ -925,11 +925,40 @@ RepositionMockedPlayerObject::
 
 .got_sprite_coords
 	ret nc ; return if sprite is not in visible part of connected map
+	xor a ; PLAYER_1
+	ld [wMockingWhichPlayer], a
 	jr MockPlayerObject.loaded_player_mock_coords
 
-MockPlayerObject::
+MockAllPlayerObjectsExceptCurrent:
+; calls MockPlayerObject_Multiplayer for each player according to wNumLevelPlayers,
+; except for the player at wCurTurnPlayer.
+	ret
+
+MockPlayerObject_Multiplayer::
+	ld [wMockingWhichPlayer], a
+;	ld a, [wMockingWhichPlayer]
+	maskbits MAX_PLAYERS
+	ld hl, wPlayer1MockYCoord
+	ld bc, wPlayer2MockYCoord - wPlayer1MockYCoord
+	call AddNTimes
+	ld d, h
+	ld e, l
+	ld a, [wMockingWhichPlayer]
+	maskbits MAX_PLAYERS
+	ld hl, wPlayer1YCoord
+	ld bc, wPlayer2YCoord - wPlayer1YCoord
+	call AddNTimes
+	jr MockPlayerObject
+
+MockPlayerObject_ViewMapMode::
+	farcall RefreshPlayerCoords	; refresh wPlayerObjectYCoord and wPlayerObjectXCoord (not strictly necessary)
+	xor a ; PLAYER_1
+	ld [wMockingWhichPlayer], a
 	ld hl, wBeforeViewMapYCoord
-	ld de, wPlayerMockYCoord
+	ld de, wPlayer1MockYCoord
+	; fallthrough
+
+MockPlayerObject:
 	ld a, [hli]
 	ld [de], a
 	inc de
@@ -937,33 +966,50 @@ MockPlayerObject::
 	ld [de], a
 
 .loaded_player_mock_coords
-; refresh wPlayerObjectYCoord and wPlayerObjectXCoord (not strictly necessary)
-	farcall RefreshPlayerCoords
-; copy default sprite object to the last object struct
-	ld hl, PlayerObjects.Default
-	ld de, wMapObject{d:LAST_OBJECT}
+; get which player type is this player
+	ld a, [wMockingWhichPlayer]
+	ld hl, wPlayer1Id
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+; find entry within PlayerObjects; point hl to it
+	ld hl, PlayerObjects
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+; copy player object to the last map object entry
+	ld de, wMapObject{d:PLAYER_1_MOCK_OBJECT}
 	ld a, -1 ; MAPOBJECT_OBJECT_STRUCT_ID
 	ld [de], a
 	inc de
 	ld bc, OBJECT_EVENT_SIZE
 	call CopyBytes
+; hl now points to the current PlayerObjects entry after the object_event
 
 ; adjust sprite id and palette number
-	ld hl, PlayerObjects.Default + (PlayerObjects.DefaultFields - PlayerObjects.Default)
 .loop
-	ld a, [wPlayerGender]
-	cp [hl]
-	inc hl
-	jr nz, .next1
 	ld a, [wPlayerState]
 	cp [hl]
 	inc hl
-	jr nz, .next2
+	jr nz, .next
 ; found a match
 	ld a, [hli] ; sprite
-	ld [wMapObject{d:LAST_OBJECT}Sprite], a
+	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Sprite], a
 	ld a, [hl] ; palette | objecttype
-	ld [wMapObject{d:LAST_OBJECT}Palette], a ; also wMapObject{d:LAST_OBJECT}Type
+	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Palette], a ; also wMapObject{d:PLAYER_1_MOCK_OBJECT}Type
+	jr .copy_player_coords
+.next
+	inc hl
+	inc hl
+	ld a, [hl]
+	cp -1
+	jr nz, .loop
 
 ; adjust sprite id
 	farcall DeterminePlayerSprite
@@ -971,15 +1017,19 @@ MockPlayerObject::
 	ld [wMapObject{d:LAST_OBJECT}Sprite], a
 
 ; copy player's coordinates
-	ld hl, wPlayerMockYCoord
-	ld de, wMapObject{d:LAST_OBJECT}YCoord
+	ld a, [wMockingWhichPlayer]
+	maskbits MAX_PLAYERS
+	ld hl, wPlayer1MockYCoord
+	ld bc, wPlayer2MockYCoord - wPlayer1MockYCoord
+	call AddNTimes
+	ld de, wMapObject{d:PLAYER_1_MOCK_OBJECT}YCoord
 	ld a, [hli]
 	add 4
 	ld [de], a
 	inc de
-	ld a, [hl] ; wPlayerMockXCoord
+	ld a, [hl] ; wPlayer1MockXCoord
 	add 4
-	ld [de], a ; wMapObject{d:LAST_OBJECT}XCoord
+	ld [de], a ; wMapObject{d:PLAYER_1_MOCK_OBJECT}XCoord
 ; set facing direction
 	ld a, [wBeforeViewMapDirection]
 	srl a
@@ -987,7 +1037,7 @@ MockPlayerObject::
 	maskbits NUM_DIRECTIONS
 	ld b, SPRITEMOVEDATA_STANDING_DOWN
 	add b
-	ld [wMapObject{d:LAST_OBJECT}Movement], a
+	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Movement], a
 
 ; display mocked player object
 ; it will go to the last wMapObjects slot and to whichever wObjectStructs slot
@@ -1144,7 +1194,7 @@ GetWestConnectedSpriteCoords:
 	xor a
 	ret ; nc
 
-; load into wPlayerMockYCoord and wPlayerMockXCoord the coordinates
+; load into wPlayer1MockYCoord and wPlayer1MockXCoord the coordinates
 ; that correspond to wOverworldMapBlocks address at hl.
 ConvertConnectedOverworldMapBlockAddressToXYCoords:
 	ld bc, -wOverworldMapBlocks + $10000
@@ -1172,10 +1222,10 @@ ConvertConnectedOverworldMapBlockAddressToXYCoords:
 ; substract 6 tiles from y, substract 6 tiles from x.
 ; the '6's correspond to the 3 extra blocks in each margin of wOverworldMapBlocks.
 	sub 6
-	ld [wPlayerMockXCoord], a
+	ld [wPlayer1MockXCoord], a
 	ld a, d
 	sub 6
-	ld [wPlayerMockYCoord], a
+	ld [wPlayer1MockYCoord], a
 	call CheckPlayerMockSpriteOutOfScreen
 	ret ; c or nc
 
@@ -1183,9 +1233,9 @@ ConvertConnectedOverworldMapBlockAddressToXYCoords:
 ; this corresponds to half-block coords -5 and -6, which are visible by wOverworldMapBlocks,
 ; but not by the map sprite engine when it adds 4 to X and to Y to obtain wPlayerObject coords.
 CheckPlayerMockSpriteOutOfScreen:
-	ld a, [wPlayerMockXCoord]
+	ld a, [wPlayer1MockXCoord]
 	ld b, a
-	ld a, [wPlayerMockYCoord]
+	ld a, [wPlayer1MockYCoord]
 	ld c, a
 	ld a, -5
 	cp b

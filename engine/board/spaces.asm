@@ -311,7 +311,7 @@ PromptPlayerToChooseBranchDirection:
 	ld hl, wDisplaySecondarySprites
 	res SECONDARYSPRITES_SPACES_LEFT_F, [hl]
 	res SECONDARYSPRITES_BRANCH_SPACE_F, [hl]
-	farcall MockPlayerObject
+	farcall MockPlayerObject_ViewMapMode
 	call UpdateSprites
 	farcall LoadViewMapModeGFX
 	ld hl, wDisplaySecondarySprites

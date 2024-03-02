@@ -1,23 +1,28 @@
 PlayerObjects:
 	table_width 2, PlayerObjects
-	dw .Default     ; PLAYER_DEAFULT
-	dw .Youngster1  ; PLAYER_YOUNGSTER_1
-	dw .Youngster2  ; PLAYER_YOUNGSTER_2
-	dw .Youngster3  ; PLAYER_YOUNGSTER_3
-	dw .BugCatcher1 ; PLAYER_BUG_CATCHER_1
+	dw .DefaultMale   ; PLAYER_DEFAULT_MALE
+	dw .DefaultFemale ; PLAYER_DEFAULT_MALE
+	dw .Youngster1    ; PLAYER_YOUNGSTER_1
+	dw .Youngster2    ; PLAYER_YOUNGSTER_2
+	dw .Youngster3    ; PLAYER_YOUNGSTER_3
+	dw .BugCatcher1   ; PLAYER_BUG_CATCHER_1
 	assert_table_length NUM_PLAYER_CHARACTERS
 
-.Default:
-	db -1 ; MAPOBJECT_OBJECT_STRUCT_ID
+.DefaultMale:
 	object_event  0,  0, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-.DefaultFields:
-; [wPlayerGender], [wPlayerState], sprite id, palette
-	db 0,                          PLAYER_NORMAL, SPRITE_CHRIS,      PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
-	db 1 << PLAYERGENDER_FEMALE_F, PLAYER_NORMAL, SPRITE_KRIS,       PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
-	db 0,                          PLAYER_SURF,   SPRITE_SURF,       PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
-	db 1 << PLAYERGENDER_FEMALE_F, PLAYER_SURF,   SPRITE_SURF,       PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
-	db 0,                          PLAYER_BIKE,   SPRITE_CHRIS_BIKE, PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
-	db 1 << PLAYERGENDER_FEMALE_F, PLAYER_BIKE,   SPRITE_KRIS_BIKE,  PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
+.DefaultMaleFields:
+; [wPlayerState], sprite id, palette
+	db PLAYER_NORMAL, SPRITE_CHRIS,      PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
+	db PLAYER_SURF,   SPRITE_SURF,       PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
+	db PLAYER_BIKE,   SPRITE_CHRIS_BIKE, PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
+	db -1
+
+.DefaultFemale:
+	object_event  0,  0, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+; [wPlayerState], sprite id, palette
+	db PLAYER_NORMAL, SPRITE_KRIS,       PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
+	db PLAYER_SURF,   SPRITE_SURF,       PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
+	db PLAYER_BIKE,   SPRITE_KRIS_BIKE,  PAL_NPC_BLUE << 4 | OBJECTTYPE_SCRIPT
 	db -1
 
 .Youngster1:

@@ -34,7 +34,7 @@
   - **wBeforeViewMapYCoord**, **wBeforeViewMapXCoord**, **wBeforeViewMapMapGroup**, **wBeforeViewMapMapNumber**, **wBeforeViewMapDirection**: Temporary scope during a Vew Map mode session. Used to preserve player state before entering View Map mode.
 
 - Additional addresses for View Map mode, that share memory region with *wCurBattleMon* and *wCurMoveNum*, which are not used outside of battle:
-  - **wPlayerMockYCoord**, **wPlayerMockXCoord**: Used to handle the player mock sprite through map connections during View Map mode.
+  - **wPlayer1MockYCoord**, **wPlayer1MockXCoord**: Used to handle the player mock sprite through map connections during View Map mode.
 
 - Addresses for talker events:
   - *wSeenTrainer** addresses have been repurposed as **wSeenTrainerOrTalker***

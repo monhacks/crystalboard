@@ -118,7 +118,10 @@ DEF MAPOBJECT_EVENT_FLAG       rw ; c
                                rb_skip 2
 DEF MAPOBJECT_LENGTH EQU _RS
 DEF NUM_OBJECTS EQU 16
-DEF LAST_OBJECT EQU NUM_OBJECTS - 1
+DEF PLAYER_1_MOCK_OBJECT EQU NUM_OBJECTS - 1 ; to mock player 1 during view map mode or when another player is active
+DEF PLAYER_2_MOCK_OBJECT EQU NUM_OBJECTS - 2 ; to mock player 2 when another player is active
+DEF PLAYER_3_MOCK_OBJECT EQU NUM_OBJECTS - 3 ; to mock player 3 when another player is active
+DEF PLAYER_4_MOCK_OBJECT EQU NUM_OBJECTS - 4 ; to mock player 4 when another player is active
 DEF PLAYER_OBJECT EQU 0
 
 DEF MAPOBJECT_PALETTE_MASK EQU %11110000

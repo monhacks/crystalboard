@@ -1735,19 +1735,11 @@ wStartMenuLastCursorPosition::
 wBoardMenuLastCursorPosition::
 	db
 
-UNION
-
 wCurBattleMon::
 ; index of the player's mon currently in battle (0-5)
 	db
 
 wCurMoveNum:: db
-
-NEXTU
-; temp variables used within MockPlayerObject during View Map mode
-wPlayerMockYCoord:: db
-wPlayerMockXCoord:: db
-ENDU
 
 wLastPocket:: db
 
@@ -2176,6 +2168,7 @@ wBreedingCompatibility::
 wMoveGrammar::
 wApplyStatLevelMultipliersToEnemy::
 wUsePPUp::
+wMockingWhichPlayer::
 	db
 
 wFailedToFlee:: db
@@ -2577,12 +2570,42 @@ wCurSpace:: db
 wCurLevelCoins:: ds 3
 wCurLevelExp:: ds 3
 
-wCurTurnPlayer:: db
+wCurTurnPlayer:: db ; 0-3
 
 wCurSpaceStruct:: space_struct wCurSpace
 wCurSpaceStructEnd::
 
 wCurOverworldMiscPal:: db
+
+; in multiplayer only, original location of each player
+wPlayer1MapGroup:: db
+wPlayer1MapNumber:: db
+wPlayer1YCoord:: db
+wPlayer1XCoord:: db
+wPlayer2MapGroup:: db
+wPlayer2MapNumber:: db
+wPlayer2YCoord:: db
+wPlayer2XCoord:: db
+wPlayer3MapGroup:: db
+wPlayer3MapNumber:: db
+wPlayer3YCoord:: db
+wPlayer3XCoord:: db
+wPlayer4MapGroup:: db
+wPlayer4MapNumber:: db
+wPlayer4YCoord:: db
+wPlayer4XCoord:: db
+
+; used in MockPlayerObject_* and RepositionMockedPlayerObject
+; player 1: used during a View Map mode session or in multiplayer
+; player 2-4: used in multiplayer
+wPlayer1MockYCoord:: db
+wPlayer1MockXCoord:: db
+wPlayer2MockYCoord:: db
+wPlayer2MockXCoord:: db
+wPlayer3MockYCoord:: db
+wPlayer3MockXCoord:: db
+wPlayer4MockYCoord:: db
+wPlayer4MockXCoord:: db
 
 wCurMapDataEnd::
 
