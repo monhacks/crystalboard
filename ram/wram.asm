@@ -1723,11 +1723,8 @@ wViewMapModeRange:: db
 wViewMapModeDisplacementY:: db
 wViewMapModeDisplacementX:: db
 ; coords and map backup to know where to spawn after returning from View Map mode
-wBeforeViewMapYCoord::    db
-wBeforeViewMapXCoord::    db
+wBeforeViewMapLocation:: player_location wBeforeViewMap
 wBeforeViewMapDirection:: db
-wBeforeViewMapMapGroup::  db
-wBeforeViewMapMapNumber:: db
 ENDU
 
 wBattleMenuCursorPosition::
@@ -2578,22 +2575,10 @@ wCurSpaceStructEnd::
 wCurOverworldMiscPal:: db
 
 ; in multiplayer only, original location of each player
-wPlayer1MapGroup:: db
-wPlayer1MapNumber:: db
-wPlayer1YCoord:: db
-wPlayer1XCoord:: db
-wPlayer2MapGroup:: db
-wPlayer2MapNumber:: db
-wPlayer2YCoord:: db
-wPlayer2XCoord:: db
-wPlayer3MapGroup:: db
-wPlayer3MapNumber:: db
-wPlayer3YCoord:: db
-wPlayer3XCoord:: db
-wPlayer4MapGroup:: db
-wPlayer4MapNumber:: db
-wPlayer4YCoord:: db
-wPlayer4XCoord:: db
+wPlayer1Location:: player_location wPlayer1
+wPlayer2Location:: player_location wPlayer2
+wPlayer3Location:: player_location wPlayer3
+wPlayer4Location:: player_location wPlayer4
 
 ; used in MockPlayerObject_* and RepositionMockedPlayerObject
 ; player 1: used during a View Map mode session or in multiplayer

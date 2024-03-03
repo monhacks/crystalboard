@@ -854,6 +854,12 @@ QueueFollowerFirstStep:
 	scf
 	ret
 
+PositionAllPlayerObjectsExceptCurrent:
+; called by MAPSETUP_NEXTPLAYER
+; calls RepositionMockedPlayerObject for each player according to wNumLevelPlayers,
+; except for the player at wCurTurnPlayer.
+	ret
+
 RepositionMockedPlayerObject::
 ; map setup command called by map setup script MAPSETUP_CONNECTION after LoadBlockData,
 ; once the new map blocks have been loaded to wOverworldMapBlocks.
@@ -929,12 +935,8 @@ RepositionMockedPlayerObject::
 	ld [wMockingWhichPlayer], a
 	jr MockPlayerObject.loaded_player_mock_coords
 
-MockAllPlayerObjectsExceptCurrent:
-; calls MockPlayerObject_Multiplayer for each player according to wNumLevelPlayers,
-; except for the player at wCurTurnPlayer.
-	ret
-
 MockPlayerObject_Multiplayer::
+; input: a: value to write into wMockingWhichPlayer
 	maskbits MAX_PLAYERS
 	ld [wMockingWhichPlayer], a
 ;	ld a, [wMockingWhichPlayer]

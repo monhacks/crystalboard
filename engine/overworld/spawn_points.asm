@@ -6,7 +6,7 @@ EnterMapSpawnPoint:
 	push de
 	ld a, [wDefaultSpawnpoint]
 	cp SPAWN_N_A
-	jr z, .done
+	jr z, .spawn_n_a
 	cp SPAWN_FROM_RAM
 	jr z, .spawn_from_ram
 	ld l, a
@@ -32,31 +32,25 @@ EnterMapSpawnPoint:
 	cp MAPSETUP_EXITVIEWMAP
 	jr nz, .not_exit_view_map
 ; exiting from View Map mode
-	ld a, [wBeforeViewMapMapGroup]
-	ld [wMapGroup], a
-	ld a, [wBeforeViewMapMapNumber]
-	ld [wMapNumber], a
-	ld a, [wBeforeViewMapYCoord]
-	ld [wYCoord], a
-	ld a, [wBeforeViewMapXCoord]
-	ld [wXCoord], a
-	jr .done
+	ld hl, wBeforeViewMapLocation
+	jr .copy
 .not_exit_view_map
 ; "moving camera" to next turn player
 	ld a, [wCurTurnPlayer]
 	ld hl, wPlayer1MapGroup
 	ld bc, wPlayer2MapGroup - wPlayer1MapGroup
 	call AddNTimes
+.copy
 	ld a, [hli]
 	ld [wMapGroup], a
 	ld a, [hli]
 	ld [wMapNumber], a
 	ld a, [hli]
-	ld [wXCoord], a
-	ld a, [hl]
 	ld [wYCoord], a
+	ld a, [hl]
+	ld [wXCoord], a
 
-.done
+.spawn_n_a
 	pop de
 	pop hl
 	ret

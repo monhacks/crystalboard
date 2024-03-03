@@ -415,3 +415,10 @@ MACRO space_struct
 \1Effect::   db
 \1NextSpace:: db
 ENDM
+
+MACRO player_location
+\1MapGroup::  db
+\1MapNumber:: db
+\1YCoord::    db
+\1XCoord::    db
+ENDM
