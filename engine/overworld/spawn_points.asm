@@ -28,19 +28,10 @@ EnterMapSpawnPoint:
 	ret
 
 .spawn_from_ram
-	ldh a, [hMapEntryMethod]
-	cp MAPSETUP_EXITVIEWMAP
-	jr nz, .not_exit_view_map
-; exiting from View Map mode
-	ld hl, wBeforeViewMapLocation
-	jr .copy
-.not_exit_view_map
-; "moving camera" to next turn player
 	ld a, [wCurTurnPlayer]
 	ld hl, wPlayer1MapGroup
 	ld bc, wPlayer2MapGroup - wPlayer1MapGroup
 	call AddNTimes
-.copy
 	ld a, [hli]
 	ld [wMapGroup], a
 	ld a, [hli]

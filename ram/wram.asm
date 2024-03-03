@@ -1722,8 +1722,7 @@ wViewMapModeRange:: db
 ; if either displacement (abs) equals the range, player can't move further in that direction
 wViewMapModeDisplacementY:: db
 wViewMapModeDisplacementX:: db
-; coords and map backup to know where to spawn after returning from View Map mode
-wBeforeViewMapLocation:: player_location wBeforeViewMap
+; direction to know how to spawn after returning from View Map mode
 wBeforeViewMapDirection:: db
 ENDU
 

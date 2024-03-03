@@ -117,13 +117,13 @@ BoardMenuScript::
 	ld a, 100
 	ld [wViewMapModeRange], a
 	ld a, [wMapGroup]
-	ld [wBeforeViewMapMapGroup], a
+	ld [wPlayer1MapGroup], a
 	ld a, [wMapNumber]
-	ld [wBeforeViewMapMapNumber], a
-	ld a, [wXCoord]
-	ld [wBeforeViewMapXCoord], a
+	ld [wPlayer1MapNumber], a
 	ld a, [wYCoord]
-	ld [wBeforeViewMapYCoord], a
+	ld [wPlayer1YCoord], a
+	ld a, [wXCoord]
+	ld [wPlayer1XCoord], a
 	ld a, [wPlayerDirection]
 	ld [wBeforeViewMapDirection], a
 	xor a

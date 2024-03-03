@@ -868,12 +868,12 @@ RepositionMockedPlayerObject::
 	cp BOARDEVENT_VIEW_MAP_MODE
 	ret nz
 
-; if map at wBeforeViewMapMapGroup, wBeforeViewMapMapNumber is not the current map,
+; if map at wPlayer1MapGroup, wPlayer1MapNumber is not the current map,
 ; or a map connected to the current map, we are done.
-	ld hl, wBeforeViewMapMapGroup
+	ld hl, wPlayer1MapGroup
 	ld a, [hli]
 	ld b, a
-	ld c, [hl] ; wBeforeViewMapMapNumber
+	ld c, [hl] ; wPlayer1MapNumber
 	ld a, [wMapGroup]
 	cp b
 	jr nz, .next_map_1
@@ -917,9 +917,9 @@ RepositionMockedPlayerObject::
 	ld [wTempByteValue], a
 	ld hl, .got_sprite_coords
 	push hl
-	ld a, [wBeforeViewMapXCoord]
+	ld a, [wPlayer1XCoord]
 	ld d, a
-	ld a, [wBeforeViewMapYCoord]
+	ld a, [wPlayer1YCoord]
 	ld e, a
 	jumptable_bc .Jumptable, wTempByteValue
 
@@ -955,7 +955,7 @@ MockPlayerObject_ViewMapMode::
 	farcall RefreshPlayerCoords	; refresh wPlayerObjectYCoord and wPlayerObjectXCoord (not strictly necessary)
 	xor a ; PLAYER_1
 	ld [wMockingWhichPlayer], a
-	ld hl, wBeforeViewMapYCoord
+	ld hl, wPlayer1YCoord
 	ld de, wPlayer1MockYCoord
 	; fallthrough
 

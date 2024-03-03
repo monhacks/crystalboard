@@ -31,7 +31,7 @@
   - **wTempSpaceStruct**: Temporary scope. Same structure as *wCurSpaceStruct*
   - **wTempSpaceBranchStruct**: Temporary scope. The structure is four bytes for next space for each direction (R/L/U/D; -1 if unavailable direction) followed by at least four bytes (depending on *NUM_TECHNIQUES*) for required techniques for each direction (R/L/U/D)
   - **wViewMapModeRange**, **wViewMapModeDisplacementY**, **wViewMapModeDisplacementX**: Temporary scope during a Vew Map mode session.
-  - **wBeforeViewMapYCoord**, **wBeforeViewMapXCoord**, **wBeforeViewMapMapGroup**, **wBeforeViewMapMapNumber**, **wBeforeViewMapDirection**: Temporary scope during a Vew Map mode session. Used to preserve player state before entering View Map mode.
+  - **wBeforeViewMapDirection**: Temporary scope during a Vew Map mode session. Used to preserve player direction before entering View Map mode.
 
 - Additional addresses for View Map mode, that share memory region with *wCurBattleMon* and *wCurMoveNum*, which are not used outside of battle:
   - **wPlayer1MockYCoord**, **wPlayer1MockXCoord**: Used to handle the player mock sprite through map connections during View Map mode.
