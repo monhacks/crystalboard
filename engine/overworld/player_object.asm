@@ -935,16 +935,15 @@ MockAllPlayerObjectsExceptCurrent:
 	ret
 
 MockPlayerObject_Multiplayer::
+	maskbits MAX_PLAYERS
 	ld [wMockingWhichPlayer], a
 ;	ld a, [wMockingWhichPlayer]
-	maskbits MAX_PLAYERS
 	ld hl, wPlayer1MockYCoord
 	ld bc, wPlayer2MockYCoord - wPlayer1MockYCoord
 	call AddNTimes
 	ld d, h
 	ld e, l
 	ld a, [wMockingWhichPlayer]
-	maskbits MAX_PLAYERS
 	ld hl, wPlayer1YCoord
 	ld bc, wPlayer2YCoord - wPlayer1YCoord
 	call AddNTimes
@@ -984,8 +983,9 @@ MockPlayerObject:
 	ld l, a
 
 ; copy player object to the last map object entry
-	ld de, wMapObject{d:PLAYER_1_MOCK_OBJECT}
-	ld a, -1 ; MAPOBJECT_OBJECT_STRUCT_ID
+	ld de, MAPOBJECT_OBJECT_STRUCT_ID
+	call .GetMockingPlayerObjectField
+	ld a, -1
 	ld [de], a
 	inc de
 	ld bc, OBJECT_EVENT_SIZE
@@ -999,10 +999,14 @@ MockPlayerObject:
 	inc hl
 	jr nz, .next
 ; found a match
+	ld de, MAPOBJECT_SPRITE
+	call .GetMockingPlayerObjectField
 	ld a, [hli] ; sprite
-	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Sprite], a
+	ld [de], a
+	ld de, MAPOBJECT_PALETTE ; also MAPOBJECT_TYPE
+	call .GetMockingPlayerObjectField
 	ld a, [hl] ; palette | objecttype
-	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Palette], a ; also wMapObject{d:PLAYER_1_MOCK_OBJECT}Type
+	ld [de], a
 	jr .copy_player_coords
 .next
 	inc hl
@@ -1018,19 +1022,28 @@ MockPlayerObject:
 
 ; copy player's coordinates
 	ld a, [wMockingWhichPlayer]
-	maskbits MAX_PLAYERS
 	ld hl, wPlayer1MockYCoord
 	ld bc, wPlayer2MockYCoord - wPlayer1MockYCoord
 	call AddNTimes
-	ld de, wMapObject{d:PLAYER_1_MOCK_OBJECT}YCoord
+	ld de, MAPOBJECT_Y_COORD
+	call .GetMockingPlayerObjectField
 	ld a, [hli]
 	add 4
 	ld [de], a
 	inc de
-	ld a, [hl] ; wPlayer1MockXCoord
+	ld a, [hl] ; wPlayer*MockXCoord
 	add 4
-	ld [de], a ; wMapObject{d:PLAYER_1_MOCK_OBJECT}XCoord
+	ld [de], a ; wMapObject{d:PLAYER_*_MOCK_OBJECT}XCoord
 ; set facing direction
+; player objects have SPRITEMOVEDATA_STANDING_DOWN by default.
+; the only instance of a player object possibly not looking down is PLAYER_1
+; in view map mode from a branch space (only PLAYER_1 can enter view map mode).
+	ldh a, [hCurBoardEvent]
+	cp BOARDEVENT_VIEW_MAP_MODE
+	jr nz, .facing_direction_done
+	ld a, [wMockingWhichPlayer]
+	and a ; cp PLAYER_1
+	jr nz, .facing_direction_done
 	ld a, [wBeforeViewMapDirection]
 	srl a
 	srl a
@@ -1039,11 +1052,28 @@ MockPlayerObject:
 	add b
 	ld [wMapObject{d:PLAYER_1_MOCK_OBJECT}Movement], a
 
+.facing_direction_done
 ; display mocked player object
 ; it will go to the last wMapObjects slot and to whichever wObjectStructs slot
 ; wObjectStructs[n][MAPOBJECT_OBJECT_STRUCT_ID] links both structs
 	ld a, NUM_OBJECTS - 1
 	call UnmaskCopyMapObjectStruct
+	ret
+
+.GetMockingPlayerObjectField:
+; Return the location of map object's field de for [wMockingWhichPlayer] object in de. Preserves hl.
+	push hl
+	ld a, [wMockingWhichPlayer]
+	ld c, a
+	ld a, NUM_OBJECTS - 1
+	sub c
+	call GetMapObject
+	ld h, b
+	ld l, c
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
 	ret
 
 GetSouthConnectedSpriteCoords:

@@ -149,13 +149,15 @@ StartMap:
 	farcall InitCallReceiveDelay
 	call ClearJoypad
 
-	ld a, [hMapEntryMethod]
+	ldh a, [hMapEntryMethod]
 	cp MAPSETUP_ENTERLEVEL
 	jr nz, .not_starting_level
 
 ; initialize board players
 	ld a, 1
 	ld [wNumLevelPlayers], a
+	xor a ; PLAYER_1
+	ld [wCurTurnPlayer], a
 	ld hl, wPlayer1Id
 	ld a, [wPlayerGender] ; PLAYER_DEFAULT_MALE or PLAYER_DEFAULT_FEMALE
 	ld [hli], a ; wPlayer1Id
@@ -391,13 +393,13 @@ PlayerEvents:
 	call CheckTimeEvents
 	jr c, .ok
 
-; BOARDEVENT_END_TURN is used as turn cleanup after BOARDEVENT_HANDLE_BOARD.
+; BOARDEVENT_END_PLAYER_TURN is used as turn cleanup after BOARDEVENT_HANDLE_BOARD.
 ; when we make it here, it means there's finally nothing else to do (e.g. a trainer),
-; so return with BOARDEVENT_DISPLAY_MENU for the next MapEvents iteration.
+; so return with BOARDEVENT_GOTO_NEXT_PLAYER for the next MapEvents iteration.
 	ldh a, [hCurBoardEvent]
-	cp BOARDEVENT_END_TURN
+	cp BOARDEVENT_END_PLAYER_TURN
 	jr nz, .continue
-	ld a, BOARDEVENT_DISPLAY_MENU
+	ld a, BOARDEVENT_GOTO_NEXT_PLAYER
 	ldh [hCurBoardEvent], a
 	xor a
 	ret
@@ -425,17 +427,34 @@ CheckBoardEvent:
 .Jumptable:
 	table_width 2, .Jumptable
 	dw .none
-	dw .menu    ; BOARDEVENT_DISPLAY_MENU
-	dw .board   ; BOARDEVENT_HANDLE_BOARD
-	dw .none    ; BOARDEVENT_END_TURN
-	dw .viewmap ; BOARDEVENT_VIEW_MAP_MODE
-	dw .menu    ; BOARDEVENT_REDISPLAY_MENU
-	dw .branch  ; BOARDEVENT_RESUME_BRANCH
+	dw .menu       ; BOARDEVENT_DISPLAY_MENU
+	dw .board      ; BOARDEVENT_HANDLE_BOARD
+	dw .none       ; BOARDEVENT_END_PLAYER_TURN
+	dw .viewmap    ; BOARDEVENT_VIEW_MAP_MODE
+	dw .menu       ; BOARDEVENT_REDISPLAY_MENU
+	dw .branch     ; BOARDEVENT_RESUME_BRANCH
+	dw .nextplayer ; BOARDEVENT_GOTO_NEXT_PLAYER
 	assert_table_length NUM_BOARD_EVENTS + 1
 
 .none
 	xor a
 	ret
+
+.nextplayer
+; in single player mode, this board event is just a bridge to BOARDEVENT_DISPLAY_MENU
+	ld a, [wNumLevelPlayers]
+	dec a
+	jr z, .single_player
+	ld a, BANK(GotoNextPlayerScript)
+	ld hl, GotoNextPlayerScript
+	call CallScript
+	scf
+	ret
+
+.single_player
+	ld a, BOARDEVENT_DISPLAY_MENU
+	ld [hCurBoardEvent], a
+	; fallthrough
 
 .menu
 	ld a, BANK(BoardMenuScript)

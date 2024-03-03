@@ -143,8 +143,8 @@ LandedInRegularSpaceScript_AfterSpaceEffect:
 	ld [hl], a
 ; backup the disabled space to preserve it on map reload
 	call BackupDisabledSpace
-; trigger end of turn
-	ld a, BOARDEVENT_END_TURN
+; trigger end of this player's turn
+	ld a, BOARDEVENT_END_PLAYER_TURN
 	ldh [hCurBoardEvent], a
 	ret
 

@@ -1081,4 +1081,9 @@ MACRO talkerscript
 	db talkerscript_command
 ENDM
 
+	const reloadmaptonextplayer_command ; $ad
+MACRO reloadmaptonextplayer
+	db reloadmaptonextplayer_command
+ENDM
+
 DEF NUM_EVENT_COMMANDS EQU const_value

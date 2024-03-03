@@ -17,14 +17,16 @@ BoardMenuScript::
 	ldh a, [hCurBoardEvent]
 	cp BOARDEVENT_REDISPLAY_MENU
 	ret z
+; in multiplayer, a turn from wCurTurn involves all players:
+; skip autosave and don't update wCurTurn if [wCurTurnPlayer] != PLAYER_1
+	ld a, [wCurTurnPlayer]
+	and a ; PLAYER_1?
+	jr nz, .next
+.player_1
 ; save after opentext to reanchor map first
 ; save before processing variables like wCurTurn due to BoardMenuScript reentry after game reset
 	farcall AutoSaveGameInOverworld
-; reset turn-scoped variables (wDieRoll, wSpacesLeft) and update wCurTurn
-	ld hl, wTurnData
-	ld bc, wTurnDataEnd - wTurnData
-	xor a
-	call ByteFill
+; update wCurTurn and reset turn-scoped variables (wDieRoll, wSpacesLeft)
 	ld hl, wCurTurn
 	ld a, [hli]
 	cp MAX_TURNS / $100
@@ -39,6 +41,10 @@ BoardMenuScript::
 	inc [hl]
 	jr .next
 .next
+	ld hl, wTurnData
+	ld bc, wTurnDataEnd - wTurnData
+	xor a
+	call ByteFill
 ; apply wCurTurn and wDieRoll in overworld HUD
 	call RefreshOverworldHUD
 ; reset turn-scoped event flags

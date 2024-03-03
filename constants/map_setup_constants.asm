@@ -14,6 +14,7 @@
 	const MAPSETUP_FLY         ; fb
 	const MAPSETUP_ENTERLEVEL  ; fc
 	const MAPSETUP_EXITVIEWMAP ; fd
+	const MAPSETUP_NEXTPLAYER  ; fe
 DEF NUM_MAPSETUP_SCRIPTS EQU const_value - $f1
 
 ; callback types

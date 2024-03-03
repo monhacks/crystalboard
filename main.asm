@@ -248,6 +248,7 @@ INCLUDE "engine/menus/cleared_level_screen.asm"
 SECTION "Board 1", ROMX
 
 INCLUDE "engine/board/menu.asm"
+INCLUDE "engine/board/next_player_turn.asm"
 INCLUDE "engine/board/spaces.asm"
 INCLUDE "engine/board/movement.asm"
 

@@ -237,6 +237,7 @@ ScriptCommandTable:
 	dw Script_exitoverworld                ; aa
 	dw Script_reloadmapafterviewmapmode    ; ab
 	dw Script_talkerscript                 ; ac
+	dw Script_reloadmaptonextplayer        ; ad
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -1227,8 +1228,6 @@ Script_reloadmapafterbattle:
 	jp Script_reloadmap
 
 Script_reloadmapafterviewmapmode:
-	xor a
-	ld [wBattleScriptFlags], a
 	ld a, MAPSETUP_EXITVIEWMAP
 	ldh [hMapEntryMethod], a
 	ld a, SPAWN_FROM_RAM
@@ -1266,6 +1265,16 @@ Script_reloadmapafterviewmapmode:
 	call LoadMapStatus
 	ld hl, wPlayerFlags
 	res INVISIBLE_F, [hl]
+	call StopScript
+	ret
+
+Script_reloadmaptonextplayer:
+	ld a, MAPSETUP_NEXTPLAYER
+	ldh [hMapEntryMethod], a
+	ld a, SPAWN_FROM_RAM
+	ld [wDefaultSpawnpoint], a
+	ld a, MAPSTATUS_ENTER
+	call LoadMapStatus
 	call StopScript
 	ret
 
@@ -2185,6 +2194,7 @@ Script_warpfacing:
 ; fallthrough
 
 Script_warp:
+	call GetScriptByte
 	ld [wMapGroup], a
 	call GetScriptByte
 	ld [wMapNumber], a
