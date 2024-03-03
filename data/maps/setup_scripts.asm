@@ -93,7 +93,7 @@ MapSetupScript_Connection:
 	mapsetup RefreshPlayerCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
-	mapsetup RepositionMockedPlayerObject
+	mapsetup RepositionMockedPlayerObjects_Connection
 	mapsetup LoadMapTileset
 	mapsetup SaveScreen
 	mapsetup LoadMapObjects
@@ -149,6 +149,7 @@ MapSetupScript_NextPlayer:
 	mapsetup GetMapScreenCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
+	mapsetup RepositionMockedPlayerObjects_NextPlayer
 	mapsetup BufferScreen
 	mapsetup LoadMapGraphics
 	mapsetup LoadMapTimeOfDay

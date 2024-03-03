@@ -2164,10 +2164,11 @@ wBreedingCompatibility::
 wMoveGrammar::
 wApplyStatLevelMultipliersToEnemy::
 wUsePPUp::
-wMockingWhichPlayer::
 	db
 
-wFailedToFlee:: db
+wFailedToFlee::
+wMockingWhichPlayer::
+	db
 wNumFleeAttempts:: db
 wMonTriedToEvolve:: db
 
@@ -2520,7 +2521,7 @@ wBikeStep:: dw
 wKurtApricornQuantity:: db
 
 wCurLevel:: db
-wNumLevelPlayers:: db
+wNumLevelPlayers:: db ; 1-4
 wPlayer1Id:: db
 wPlayer2Id:: db
 wPlayer3Id:: db
@@ -2579,7 +2580,7 @@ wPlayer2Location:: player_location wPlayer2
 wPlayer3Location:: player_location wPlayer3
 wPlayer4Location:: player_location wPlayer4
 
-; used in MockPlayerObject_* and RepositionMockedPlayerObject
+; used in MockPlayerObject_* and RepositionMockedPlayerObjects_Connection
 ; player 1: used during a View Map mode session or in multiplayer
 ; player 2-4: used in multiplayer
 wPlayer1MockYCoord:: db
