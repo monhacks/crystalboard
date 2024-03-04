@@ -52,41 +52,13 @@ RefreshSprites::
 	call LoadAndSortSprites
 	ret
 
-DeterminePlayerSprite:
-; Return player's sprite in c and a.
-	ld a, [wPlayerCharacter]
-	ld e, PLAYERDATA_STATE_SPRITES
-	call GetPlayerField
-	ld a, [wPlayerState]
-	ld c, a
-.loop
-	ld a, [hli]
-	cp c
-	jr z, .good
-	inc hl
-	cp -1
-	jr nz, .loop
-
-; Any player state not in the array defaults to Chris's sprite.
-	xor a ; ld a, PLAYER_NORMAL
-	ld [wPlayerState], a
-	ld a, SPRITE_CHRIS
-	ret
-
-.good
-	ld a, [hl]
-	ld c, a
-	ret
-
 GetPlayerSprite:
-; Get player's sprite in a.
-	call DeterminePlayerSprite
+	farcall GetTurnPlayerObjectSprite
+	ld a, c
 	ld [wUsedSprites + 0], a
-	ld [wPlayerSprite], a
-	ld [wPlayerObjectSprite], a
+	ld [wPlayerSprite], a ; from wObjectStructs
+	ld [wPlayerObjectSprite], a ; from wMapObjects
 	ret
-
-INCLUDE "data/sprites/player_sprites.asm"
 
 AddMapSprites:
 	ld a, [wMapGroup]

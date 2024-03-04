@@ -29,15 +29,8 @@ SpawnPlayer:
 	call GetMapObject
 	ld hl, MAPOBJECT_PALETTE
 	add hl, bc
-	push hl
-	ld a, [wPlayerCharacter]
-	ld e, PLAYERDATA_OW_PAL
-	call GetPlayerField
-	add PAL_NPC ; convert from PAL_OW to PAL_NPC
-	swap a
-	or OBJECTTYPE_SCRIPT
-	pop hl
-	ld [hl], a
+	call GetTurnPlayerObjectPaletteObjecttype
+	ld [hl], c
 	ld a, PLAYER_OBJECT
 	ldh [hMapObjectIndex], a
 	ld bc, wMapObjects
@@ -999,9 +992,9 @@ MockPlayerObject:
 	ld [de], a
 
 .loaded_player_mock_coords
-; get which player type is this player
+; get which player character type is this player
 	ld a, [wMockingWhichPlayer]
-	ld hl, wPlayer1Id
+	ld hl, wPlayer1Character
 	ld c, a
 	ld b, 0
 	add hl, bc
@@ -1322,3 +1315,67 @@ ConvertConnectedOverworldMapBlockAddressToXYCoords:
 	ret
 
 INCLUDE "data/players/objects.asm"
+
+GetTurnPlayerObjectSprite:
+; input:
+; - wPlayerState
+; - wCurTurnPlayer
+; return sprite in c
+	push hl
+	call GetTurnPlayerObjectFields
+	pop hl
+	ret
+
+GetTurnPlayerObjectPaletteObjecttype:
+; input:
+; - wPlayerState
+; - wCurTurnPlayer
+; return palette | objecttype in c
+	push hl
+	call GetTurnPlayerObjectFields
+	ld c, b
+	pop hl
+	ret
+
+GetTurnPlayerObjectFields:
+; input:
+; - wPlayerState
+; - wCurTurnPlayer
+; return sprite in c and palette | objecttype in b
+	ld a, [wCurTurnPlayer]
+	ld hl, wPlayer1Character
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	ld hl, PlayerObjects
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld bc, OBJECT_EVENT_SIZE
+	add hl, bc
+	ld bc, wPlayerState
+.loop
+	ld a, [bc]
+	cp [hl]
+	inc hl
+	jr nz, .next
+; found a match
+	ld a, [hli]
+	ld b, [hl] ; palette | objecttype
+	ld c, a ; sprite
+	ret
+.next
+	inc hl
+	inc hl
+	ld a, [hl]
+	cp -1
+	jr nz, .loop
+	; default values
+	ld c, SPRITE_CHRIS
+	ld b, PAL_NPC_RED << 4 | OBJECTTYPE_SCRIPT
+	ret

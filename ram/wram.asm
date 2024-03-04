@@ -2522,10 +2522,10 @@ wKurtApricornQuantity:: db
 
 wCurLevel:: db
 wNumLevelPlayers:: db ; 1-4
-wPlayer1Id:: db
-wPlayer2Id:: db
-wPlayer3Id:: db
-wPlayer4Id:: db
+wPlayer1Character:: db
+wPlayer2Character:: db
+wPlayer3Character:: db
+wPlayer4Character:: db
 
 wDefaultLevelSelectionMenuLandmark:: db
 wLevelSelectionMenuEntryEventQueue:: flag_array NUM_LSM_EVENTS
@@ -2591,6 +2591,9 @@ wPlayer3MockXCoord:: db
 wPlayer4MockYCoord:: db
 wPlayer4MockXCoord:: db
 
+; used to back up a player's state when said player is rotated out or enters view map mode.
+; only guaranteed to hold a correct value when the given player is not active.
+; for the active player, use wPlayerState.
 wPlayer1State:: db
 wPlayer2State:: db
 wPlayer3State:: db
