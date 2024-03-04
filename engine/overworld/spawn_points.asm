@@ -40,6 +40,13 @@ EnterMapSpawnPoint:
 	ld [wYCoord], a
 	ld a, [hl]
 	ld [wXCoord], a
+	ld a, [wCurTurnPlayer]
+	ld hl, wPlayer1State
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	ld [wPlayerState], a
 
 .spawn_n_a
 	pop de

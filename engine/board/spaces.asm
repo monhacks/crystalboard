@@ -302,6 +302,8 @@ PromptPlayerToChooseBranchDirection:
 	ld [wPlayer1XCoord], a
 	ld a, [wPlayerDirection]
 	ld [wBeforeViewMapDirection], a
+	ld a, [wPlayerState]
+	ld [wPlayer1State], a
 	xor a
 	ld [wViewMapModeDisplacementY], a
 	ld [wViewMapModeDisplacementX], a

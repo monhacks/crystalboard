@@ -2572,15 +2572,14 @@ wCurTurnPlayer:: db ; 0-3
 wCurSpaceStruct:: space_struct wCurSpace
 wCurSpaceStructEnd::
 
-wCurOverworldMiscPal:: db
-
-; in multiplayer only, original location of each player
+; used by MockPlayerObject and RepositionMockedPlayerObject
+; original location (map and coords) of each player
 wPlayer1Location:: player_location wPlayer1
 wPlayer2Location:: player_location wPlayer2
 wPlayer3Location:: player_location wPlayer3
 wPlayer4Location:: player_location wPlayer4
 
-; used in MockPlayerObject_* and RepositionMockedPlayerObjects_Connection
+; used in MockPlayerObject and RepositionMockedPlayerObject
 ; player 1: used during a View Map mode session or in multiplayer
 ; player 2-4: used in multiplayer
 wPlayer1MockYCoord:: db
@@ -2591,6 +2590,13 @@ wPlayer3MockYCoord:: db
 wPlayer3MockXCoord:: db
 wPlayer4MockYCoord:: db
 wPlayer4MockXCoord:: db
+
+wPlayer1State:: db
+wPlayer2State:: db
+wPlayer3State:: db
+wPlayer4State:: db
+
+wCurOverworldMiscPal:: db
 
 wCurMapDataEnd::
 

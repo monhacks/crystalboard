@@ -1028,7 +1028,14 @@ MockPlayerObject:
 
 ; adjust sprite id and palette number
 .loop
-	ld a, [wPlayerState]
+	ld a, [wMockingWhichPlayer]
+	ld de, wPlayer1State
+	add e
+	ld e, a
+	ld a, d
+	adc 0
+	ld d, a
+	ld a, [de]
 	cp [hl]
 	inc hl
 	jr nz, .next

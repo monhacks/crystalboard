@@ -190,6 +190,9 @@ StartMap:
 	ld [hli], a ; wPrevWarp
 	ld [hli], a ; wPrevMapGroup
 	ld [hl], a  ; wPrevMapNumber
+	; wPlayerState is later set by RefreshMapSprites->CheckUpdatePlayerSprite in the map setup script.
+	; however, space tiles are neutral to both PLAYER_NORMAL and PLAYER_SURF, so, given that the
+	; default spawn point in a given level is a (grey) space, what is set here will be carried over.
 	ld [wPlayerState], a ; PLAYER_NORMAL
 	ld [wCurOverworldMiscPal], a ; OW_MISC_BOARD_MENU_ITEMS | BOARDMENUITEM_DIE
 	ld hl, wStatusFlags
