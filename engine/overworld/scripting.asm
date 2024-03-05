@@ -1273,6 +1273,8 @@ Script_reloadmaptonextplayer:
 	ldh [hMapEntryMethod], a
 	ld a, SPAWN_FROM_RAM
 	ld [wDefaultSpawnpoint], a
+	ld a, BOARDEVENT_DISPLAY_MENU
+	ldh [hCurBoardEvent], a
 	ld a, MAPSTATUS_ENTER
 	call LoadMapStatus
 	call StopScript

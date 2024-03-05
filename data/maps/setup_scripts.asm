@@ -138,6 +138,10 @@ MapSetupScript_Train:
 	db -1 ; end
 
 MapSetupScript_NextPlayer:
+; remove FadeMapMusicAndPalettes, InitSound, PlayMapMusicBike to not apply fading to music (and palettes).
+; would require consistent music across all maps/states of the level.
+	mapsetup FadeMapMusicAndPalettes
+	mapsetup ClearBGPalettes
 	mapsetup DisableLCD
 	mapsetup InitSound
 	mapsetup BackupMapObjects
@@ -159,7 +163,6 @@ MapSetupScript_NextPlayer:
 	mapsetup SpawnInFacingDown
 	mapsetup RefreshMapSprites
 	mapsetup PlayMapMusicBike
-	mapsetup FadeInToMusic
 	mapsetup FadeInFromWhite
 	mapsetup ActivateMapAnims
 	mapsetup LoadWildMonData
