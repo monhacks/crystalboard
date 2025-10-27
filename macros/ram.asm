@@ -421,4 +421,5 @@ MACRO player_location
 \1MapNumber:: db
 \1YCoord::    db
 \1XCoord::    db
+\1CurSpace::  db
 ENDM

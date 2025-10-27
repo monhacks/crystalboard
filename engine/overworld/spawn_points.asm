@@ -38,8 +38,10 @@ EnterMapSpawnPoint:
 	ld [wMapNumber], a
 	ld a, [hli]
 	ld [wYCoord], a
-	ld a, [hl]
+	ld a, [hli]
 	ld [wXCoord], a
+	ld a, [hl]
+	ld [wCurSpace], a
 	ld a, [wCurTurnPlayer]
 	ld hl, wPlayer1State
 	ld c, a

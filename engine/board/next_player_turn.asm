@@ -16,7 +16,9 @@ GotoNextPlayerScript::
 	ld a, [wYCoord]
 	ld [hli], a ; wPlayer*YCoord
 	ld a, [wXCoord]
-	ld [hl], a ; wPlayer*XCoord
+	ld [hli], a ; wPlayer*XCoord
+	ld a, [wCurSpace]
+	ld [hl], a ; wPlayer*CurSpace
 	ld a, [wCurTurnPlayer]
 	ld hl, wPlayer1State
 	ld c, a
