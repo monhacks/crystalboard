@@ -154,7 +154,7 @@ StartMap:
 	jr nz, .not_starting_level
 
 ; initialize board players
-	ld a, 1
+	ld a, 2
 	ld [wNumLevelPlayers], a
 	xor a ; PLAYER_1
 	ld [wCurTurnPlayer], a

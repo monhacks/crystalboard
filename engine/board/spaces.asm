@@ -292,6 +292,7 @@ PromptPlayerToChooseBranchDirection:
 	ldh [hCurBoardEvent], a
 	ld a, 100
 	ld [wViewMapModeRange], a
+; only the player character can enter view map mode (so assume wPlayer1)
 	ld a, [wMapGroup]
 	ld [wPlayer1MapGroup], a
 	ld a, [wMapNumber]

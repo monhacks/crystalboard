@@ -1,7 +1,6 @@
 INCLUDE "data/maps/spawn_points.asm"
 
 EnterMapSpawnPoint:
-	; loads the spawn point in wDefaultSpawnpoint
 	push hl
 	push de
 	ld a, [wDefaultSpawnpoint]
@@ -9,6 +8,8 @@ EnterMapSpawnPoint:
 	jr z, .spawn_n_a
 	cp SPAWN_FROM_RAM
 	jr z, .spawn_from_ram
+	; either MAPSETUP_ENTERLEVEL or MAPSETUP_WARP
+	; loads the spawn point in wDefaultSpawnpoint
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -28,9 +29,10 @@ EnterMapSpawnPoint:
 	ret
 
 .spawn_from_ram
+	; either MAPSETUP_EXITVIEWMAP or MAPSETUP_NEXTPLAYER
 	ld a, [wCurTurnPlayer]
-	ld hl, wPlayer1MapGroup
-	ld bc, wPlayer2MapGroup - wPlayer1MapGroup
+	ld hl, wPlayer1Location
+	ld bc, wPlayer2Location - wPlayer1Location
 	call AddNTimes
 	ld a, [hli]
 	ld [wMapGroup], a
@@ -40,8 +42,12 @@ EnterMapSpawnPoint:
 	ld [wYCoord], a
 	ld a, [hli]
 	ld [wXCoord], a
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_NEXTPLAYER
+	jr nz, .next
 	ld a, [hl]
 	ld [wCurSpace], a
+.next
 	ld a, [wCurTurnPlayer]
 	ld hl, wPlayer1State
 	ld c, a
@@ -84,4 +90,30 @@ IsSpawnPoint:
 
 .yes
 	scf
+	ret
+
+InitializeAllPlayersSpawnPoints:
+; used by MAPSETUP_ENTERLEVEL
+; wMapGroup...wXCoord have been initialized by EnterMapSpawnPoint.
+; wCurSpace and wPlayerState have been initialized by StartMap.
+	ld a, [wNumLevelPlayers]
+	ld c, a
+	ld hl, wPlayer1Location
+	ld de, wPlayer1State
+.next_player
+	ld a, [wMapGroup]
+	ld [hli], a ; wPlayer*MapGroup
+	ld a, [wMapNumber]
+	ld [hli], a ; wPlayer*MapNumber
+	ld a, [wYCoord]
+	ld [hli], a ; wPlayer*YCoord
+	ld a, [wXCoord]
+	ld [hli], a ; wPlayer*XCoord
+	ld a, [wCurSpace]
+	ld [hli], a ; wPlayer*CurSpace
+	ld a, [wPlayerState]
+	ld [de], a
+	inc de ; wPlayer*State
+	dec c
+	jr nz, .next_player
 	ret

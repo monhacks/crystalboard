@@ -27,6 +27,7 @@ MapSetupScript_EnterLevel:
 	mapsetup DisableLCD
 	mapsetup InitSound
 	mapsetup EnterMapSpawnPoint
+	mapsetup InitializeAllPlayersSpawnPoints
 	mapsetup LoadMapAttributes
 	mapsetup HandleNewMap
 	mapsetup ResetLevelScopedEventFlags

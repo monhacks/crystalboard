@@ -59,3 +59,4 @@ MapSetupCommands:
 	add_mapsetup MapCallbackAtEndMapSetup ; 34
 	add_mapsetup RepositionMockedPlayerObjects_Connection ; 35
 	add_mapsetup RepositionMockedPlayerObjects_NextPlayer ; 36
+	add_mapsetup InitializeAllPlayersSpawnPoints ; 37

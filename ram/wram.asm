@@ -2573,7 +2573,7 @@ wCurSpaceStruct:: space_struct wCurSpace
 wCurSpaceStructEnd::
 
 ; used by MockPlayerObject and RepositionMockedPlayerObject
-; original location (map and coords) of each player
+; original location (map, coords, and cur space) of each player
 wPlayer1Location:: player_location wPlayer1
 wPlayer2Location:: player_location wPlayer2
 wPlayer3Location:: player_location wPlayer3
