@@ -159,7 +159,7 @@ StartMap:
 	xor a ; PLAYER_1
 	ld [wCurTurnPlayer], a
 	ld hl, wPlayer1Character
-	ld a, [wPlayerGender] ; PLAYER_DEFAULT_MALE or PLAYER_DEFAULT_FEMALE
+	ld a, [wPlayerCharacter]
 	ld [hli], a ; wPlayer1Character
 	ld a, PLAYER_BUG_CATCHER_1
 	ld [hli], a ; wPlayer2Character

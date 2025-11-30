@@ -217,11 +217,16 @@ endr
 	ret
 
 PromptPlayerToChooseBranchDirection:
+	ld c, PLAYERAIACTION_CHOOSE_BRANCH_DIR
+	call BoardAIAction
+	jr c, .ai_action
+
 ; sample a dpad press or SELECT button
 	call DelayFrame
-	ld hl, wTempSpaceBranchStruct
 	call GetJoypad
 	ldh a, [hJoyPressed]
+.ai_action
+	ld hl, wTempSpaceBranchStruct
 	and D_PAD | SELECT
 	jr z, PromptPlayerToChooseBranchDirection
 

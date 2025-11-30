@@ -5,6 +5,15 @@
 	const PLAYER_CHRIS
 	const PLAYER_KRIS
 	const PLAYER_GREEN
+
+; player character types (see data/players/objects.asm)
+	const_def
+	const PLAYER_DEFAULT_MALE   ; 0
+	const PLAYER_DEFAULT_FEMALE ; 1
+	const PLAYER_YOUNGSTER_1    ; 2
+	const PLAYER_YOUNGSTER_2    ; 3
+	const PLAYER_YOUNGSTER_3    ; 4
+	const PLAYER_BUG_CATCHER_1  ; 5
 DEF NUM_PLAYER_CHARACTERS EQU const_value
 
 ; field ids in the Players table
@@ -26,13 +35,3 @@ DEF PLAYERDATA_LENGTH EQU _RS
 	const PLAYER_4 ; 3
 ; maximum number of participants in a level (1 is the human player and MAX_PLAYERS-1 are AI players)
 DEF MAX_PLAYERS EQU const_value
-
-; player character types (see data/players/objects.asm)
-	const_def
-	const PLAYER_DEFAULT_MALE   ; 0
-	const PLAYER_DEFAULT_FEMALE ; 1
-	const PLAYER_YOUNGSTER_1    ; 2
-	const PLAYER_YOUNGSTER_2    ; 3
-	const PLAYER_YOUNGSTER_3    ; 4
-	const PLAYER_BUG_CATCHER_1  ; 5
-DEF NUM_PLAYER_CHARACTERS EQU const_value

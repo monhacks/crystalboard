@@ -1060,11 +1060,7 @@ MockPlayerObject:
 	cp -1
 	jr nz, .loop
 
-; adjust sprite id
-	farcall DeterminePlayerSprite
-	ld a, c
-	ld [wMapObject{d:LAST_OBJECT}Sprite], a
-
+.copy_player_coords
 ; copy player's coordinates
 	ld a, [wMockingWhichPlayer]
 	ld hl, wPlayer1MockYCoord

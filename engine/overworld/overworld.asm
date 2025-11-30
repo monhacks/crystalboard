@@ -60,6 +60,8 @@ GetPlayerSprite:
 	ld [wPlayerObjectSprite], a ; from wMapObjects
 	ret
 
+INCLUDE "data/sprites/player_sprites.asm"
+
 AddMapSprites:
 	ld a, [wMapGroup]
 	dec a

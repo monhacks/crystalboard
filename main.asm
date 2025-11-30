@@ -251,6 +251,7 @@ INCLUDE "engine/board/menu.asm"
 INCLUDE "engine/board/next_player_turn.asm"
 INCLUDE "engine/board/spaces.asm"
 INCLUDE "engine/board/movement.asm"
+INCLUDE "engine/board/ai.asm"
 
 
 SECTION "bank20", ROMX
