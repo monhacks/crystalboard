@@ -161,11 +161,11 @@ StartMap:
 	ld hl, wPlayer1Character
 	ld a, [wPlayerGender] ; PLAYER_DEFAULT_MALE or PLAYER_DEFAULT_FEMALE
 	ld [hli], a ; wPlayer1Character
-	ld a, PLAYER_YOUNGSTER_1
-	ld [hli], a ; wPlayer2Character
-	ld a, PLAYER_YOUNGSTER_3
-	ld [hli], a ; wPlayer3Character
 	ld a, PLAYER_BUG_CATCHER_1
+	ld [hli], a ; wPlayer2Character
+	ld a, PLAYER_YOUNGSTER_1
+	ld [hli], a ; wPlayer3Character
+	ld a, PLAYER_YOUNGSTER_3
 	ld [hl], a ; wPlayer4Character
 
 ; initialize board state

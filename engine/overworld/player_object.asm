@@ -847,8 +847,8 @@ QueueFollowerFirstStep:
 	scf
 	ret
 
-RepositionMockedPlayerObjects_NextPlayer:
-; map setup command called by MAPSETUP_NEXTPLAYER after LoadBlockData,
+RepositionMockedPlayerObjects_NonTurnPlayers:
+; map setup command called by MAPSETUP_NEXTPLAYER, etc. after LoadBlockData,
 ; once the new map blocks have been loaded to wOverworldMapBlocks.
 ; position all players according to wNumLevelPlayers, except for the player at wCurTurnPlayer (which isn't being mocked).
 	ld a, [wNumLevelPlayers]
@@ -874,10 +874,10 @@ RepositionMockedPlayerObjects_Connection::
 ;   position all players according to wNumLevelPlayers.
 ; Otherwise:
 ;   position all players according to wNumLevelPlayers, except for the player at wCurTurnPlayer (which isn't being mocked).
-;	this mode is the same as RepositionMockedPlayerObjects_NextPlayer
+;	this mode is the same as RepositionMockedPlayerObjects_NonTurnPlayers
 	ldh a, [hCurBoardEvent]
 	cp BOARDEVENT_VIEW_MAP_MODE
-	jr nz, RepositionMockedPlayerObjects_NextPlayer
+	jr nz, RepositionMockedPlayerObjects_NonTurnPlayers
 	ld a, [wNumLevelPlayers]
 .loop
 	dec a

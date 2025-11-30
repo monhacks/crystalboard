@@ -68,6 +68,7 @@ MapSetupScript_Warp:
 	mapsetup GetMapScreenCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
+	mapsetup RepositionMockedPlayerObjects_NonTurnPlayers
 	mapsetup BufferScreen
 	mapsetup LoadMapGraphics
 	mapsetup LoadMapTimeOfDay
@@ -120,6 +121,7 @@ MapSetupScript_Train:
 	mapsetup RefreshPlayerCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
+	mapsetup RepositionMockedPlayerObjects_NonTurnPlayers
 	mapsetup BufferScreen
 	mapsetup DisableLCD
 	mapsetup LoadMapGraphics
@@ -154,7 +156,7 @@ MapSetupScript_NextPlayer:
 	mapsetup GetMapScreenCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
-	mapsetup RepositionMockedPlayerObjects_NextPlayer
+	mapsetup RepositionMockedPlayerObjects_NonTurnPlayers
 	mapsetup BufferScreen
 	mapsetup LoadMapGraphics
 	mapsetup LoadMapTimeOfDay
@@ -201,6 +203,7 @@ MapSetupScript_ExitViewMap:
 	mapsetup GetMapScreenCoords
 	mapsetup LoadBlockData
 	mapsetup LoadDisabledSpaces
+	mapsetup RepositionMockedPlayerObjects_NonTurnPlayers
 	mapsetup BufferScreen
 	mapsetup LoadMapGraphics
 	mapsetup LoadMapTimeOfDay
