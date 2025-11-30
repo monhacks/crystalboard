@@ -697,6 +697,7 @@ ReadObjectEvents::
 	jr c, .skip
 
 	push af
+	ld hl, wMapObject1
 	ld a, [wCurMapObjectEventCount]
 	ld bc, MAPOBJECT_LENGTH
 	call AddNTimes
