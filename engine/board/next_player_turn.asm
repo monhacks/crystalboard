@@ -1,5 +1,7 @@
 GotoNextPlayerScript::
 	callasm .RotateTurnPlayer
+	reanchormap
+	wait 500
 	reloadmaptonextplayer
 	end
 
